@@ -1,10 +1,35 @@
+<div align="center">
+
 # FineBI MCP
 
-FineBI 商业智能看板 MCP Server 二进制分发仓库。本仓库仅提供预编译的原生二进制安装包（`.whl`），供本地 AI 客户端通过 `uvx` 直接运行。
+**FineBI 商业智能看板 MCP Server 二进制分发仓库**
 
-## 方式零：AI 一键配置（推荐）
+[![Release](https://img.shields.io/github/v/release/xiaok-jk/finebi-mcp-releases?style=flat-square&color=blue)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
+[![Python](https://img.shields.io/badge/python-3.12%20(uvx%20managed)-3776AB?style=flat-square)](https://docs.astral.sh/uv/)
+[![Protocol](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-10B981?style=flat-square)](https://modelcontextprotocol.io/)
 
-如使用具备本地命令与文件操作能力的 AI 客户端（Cursor、Claude Code、Antigravity 等），可直接将以下提示词发送给 AI，自动完成 `uv` 安装、缓存预热与 MCP 注册：
+仅提供预编译原生二进制安装包（`.whl`），供本地 AI 客户端通过 `uvx` 零配置运行。
+
+</div>
+
+---
+
+## 环境要求
+
+| 项目 | 要求 | 说明 |
+| :--- | :--- | :--- |
+| **操作系统** | Windows x64 | 原生二进制模块适配平台 |
+| **包管理器** | [`uv`](https://docs.astral.sh/uv/) | 自动拉取隔离的 Python 3.12 运行时，无需手动安装 Python |
+| **浏览器** | Edge / Chrome | 自动复用本机已安装浏览器，无需额外下载内核 |
+
+---
+
+## 快速接入
+
+### 方式零：AI 一键配置（推荐）
+
+如使用具备本地终端与文件读写能力的 AI 客户端（Cursor、Claude Code、Antigravity 等），直接复制以下提示词发送给 AI（代码块右上角可一键复制）：
 
 ```text
 请帮我在当前 Windows 电脑上配置 FineBI MCP 服务，按以下步骤执行：
@@ -21,23 +46,20 @@ FineBI 商业智能看板 MCP Server 二进制分发仓库。本仓库仅提供�
 
 ---
 
-## 运行环境要求
+### 手动配置
 
-- **操作系统**：Windows x64
-- **运行时**：[`uv`](https://docs.astral.sh/uv/)（自动管理隔离的 Python 3.12 运行时，无需手动安装 Python）
-- **浏览器**：本机已安装的 Microsoft Edge 或 Google Chrome
-
-安装 `uv`（PowerShell）：
+#### 1. 安装 `uv`（仅首次需要）
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-## 手动客户端配置
+#### 2. 注册 MCP 服务
 
-在支持 MCP 的客户端（Cursor、Claude Desktop、Cherry Studio 等）配置文件中注册 `finebi` 服务。
+在支持 MCP 的客户端（Cursor、Claude Desktop、Cherry Studio 等）配置中添加 `"finebi"` 节点：
 
-### 方式一：通过 Release 直链运行
+<details open>
+<summary><b>方式一：通过 Release 直链运行（在线环境）</b></summary>
 
 ```json
 {
@@ -57,7 +79,10 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 }
 ```
 
-### 方式二：通过本地安装包运行（受限网络 / 离线环境）
+</details>
+
+<details>
+<summary><b>方式二：通过本地安装包运行（受限网络 / 离线环境）</b></summary>
 
 从 [Releases](https://github.com/xiaok-jk/finebi-mcp-releases/releases) 下载对应版本的 `.whl` 文件至本地目录后，将 `--from` 参数替换为文件绝对路径：
 
@@ -79,15 +104,28 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 }
 ```
 
-## 凭据配置与数据持久化
+</details>
 
-- **首次初始化**：未配置 FineBI 凭据时，调用工具将自动拉起本地 Web 控制台（`http://127.0.0.1:8000`）引导完成配置。
-- **持久化目录**：凭据配置（`.env`）、资产数据库及查询记忆默认存储于 `~/.finebi-mcp/`，不随 `uvx` 缓存清理或版本升级丢失。
-- **环境变量覆盖**：支持通过 `FINEBI_HOME` 自定义持久化目录，或通过 `FINEBI_BASE_URL`、`FINEBI_USERNAME`、`FINEBI_PASSWORD` 直接注入运行凭据。
+---
+
+## 凭据与数据持久化
+
+> [!NOTE]
+> 首次调用未配置 FineBI 凭据时，服务将自动启动本地 Web 控制台（`http://127.0.0.1:8000`）引导完成账号配置，配置立即生效且持久化保存。
+
+| 配置项 / 路径 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| **默认持久化目录** | `~/.finebi-mcp/` | 存储 `.env`、资产库及查询记忆，不随 `uvx` 缓存清理丢失 |
+| `FINEBI_HOME` | — | 可选，覆盖默认持久化目录路径 |
+| `FINEBI_BASE_URL` | — | 可选，直接注入 FineBI 平台地址 |
+| `FINEBI_USERNAME` | — | 可选，直接注入登录用户名 |
+| `FINEBI_PASSWORD` | — | 可选，直接注入登录密码 |
+
+---
 
 ## 版本更新与缓存刷新
 
-更新配置中的版本号与文件名，或执行以下命令强制刷新 `uvx` 缓存并验证可用性：
+更新配置中的版本号与 `.whl` 文件名，或执行以下命令强制刷新 `uvx` 缓存并验证可用性：
 
 ```powershell
 uvx --refresh --python 3.12 --from https://github.com/xiaok-jk/finebi-mcp-releases/releases/download/v0.2.0/finebi_mcp-0.2.0-cp312-cp312-win_amd64.whl finebi-mcp --help
