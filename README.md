@@ -2,11 +2,10 @@
 
 *FineBI 商业智能看板 MCP Server*
 
-[![Release](https://img.shields.io/github/v/release/xiaok-jk/finebi-mcp-releases?style=flat-square&color=blue)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
-[![Python](https://img.shields.io/badge/python-3.12%20(uvx%20managed)-3776AB?style=flat-square)](https://docs.astral.sh/uv/)
-[![Protocol](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-10B981?style=flat-square)](https://modelcontextprotocol.io/)
-
+[![Release](https://img.shields.io/github/v/release/xiaok-jk/finebi-mcp-releases?style=flat-square&labelColor=0F172A&color=2563EB)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-334155?style=flat-square&labelColor=0F172A)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
+[![Python](https://img.shields.io/badge/python-3.12%20(uvx)-334155?style=flat-square&labelColor=0F172A)](https://docs.astral.sh/uv/)
+[![Protocol](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-334155?style=flat-square&labelColor=0F172A)](https://modelcontextprotocol.io/)
 
 </div>
 
@@ -16,13 +15,13 @@
 
 | 项目 | 要求 | 说明 |
 | :--- | :--- | :--- |
-| **操作系统** | Windows x64 | 原生二进制模块适配平台 | |
+| **操作系统** | Windows x64 | 原生二进制模块适配平台 |
 
 ---
 
 ## 快速接入
 
-AI 一键配置（推荐）
+### 方式零：AI 一键配置（推荐）
 
 直接复制以下提示词发送给 AI（代码块右上角可一键复制）：
 
@@ -105,23 +104,29 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 ## 凭据与数据持久化
 
-> [!NOTE]
-> 首次调用未配置 FineBI 凭据时，服务将自动启动本地 Web 控制台（`http://127.0.0.1:8000`）引导完成账号配置，配置立即生效且持久化保存。
+- **零配置启动**：首次使用无需预先填写账号，对话时自动拉起本地 Web 控制台（`http://127.0.0.1:8000`）引导完成配置。
+- **纯本地存储**：凭据（`.env`）、看板资产库与取数记忆均保存在本机 `~/.finebi-mcp/`（即 `C:\Users\<用户名>\.finebi-mcp\`），不上传外部服务，升级版本不丢失。
+- **切换账号**：对话中让 AI 重新打开配置页，或直接编辑 `~/.finebi-mcp/.env` 后重启客户端。
 
-| 配置项 / 路径 | 默认值 | 说明 |
-| :--- | :--- | :--- |
-| **默认持久化目录** | `~/.finebi-mcp/` | 存储 `.env`、资产库及查询记忆，不随 `uvx` 缓存清理丢失 |
-| `FINEBI_HOME` | — | 可选，覆盖默认持久化目录路径 |
-| `FINEBI_BASE_URL` | — | 可选，直接注入 FineBI 平台地址 |
-| `FINEBI_USERNAME` | — | 可选，直接注入登录用户名 |
-| `FINEBI_PASSWORD` | — | 可选，直接注入登录密码 |
+<details>
+<summary><b>高级配置：环境变量覆盖</b></summary>
+
+| 变量 | 说明 |
+| :--- | :--- |
+| `FINEBI_HOME` | 自定义本地持久化目录（覆盖 `~/.finebi-mcp/`） |
+| `FINEBI_BASE_URL` | 直接注入 FineBI 平台地址 |
+| `FINEBI_USERNAME` | 直接注入登录用户名 |
+| `FINEBI_PASSWORD` | 直接注入登录密码 |
+
+</details>
 
 ---
 
-## 版本更新与缓存刷新
+## 版本更新与缓存清理
 
-更新配置中的版本号与 `.whl` 文件名，或执行以下命令强制刷新 `uvx` 缓存并验证可用性：
+- **升级最新版本**：向 AI 发送「查询 `xiaok-jk/finebi-mcp-releases` 最新版本并更新 `finebi` MCP 配置」，或手动将配置中的 `.whl` 链接替换为新 Release 地址后重启客户端。
+- **清理本地缓存**：遇到缓存异常或需强制重拉同版本安装包时执行：
 
 ```powershell
-uvx --refresh --python 3.12 --from https://github.com/xiaok-jk/finebi-mcp-releases/releases/download/v0.2.0/finebi_mcp-0.2.0-cp312-cp312-win_amd64.whl finebi-mcp --help
+uv cache clean finebi-mcp
 ```
