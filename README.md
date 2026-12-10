@@ -62,7 +62,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
       "command": "uvx",
       "args": [
         "--python", "3.12",
-        "--from", "https://github.com/xiaok-jk/finebi-mcp-releases/releases/download/v0.2.0/finebi_mcp-0.2.0-cp312-cp312-win_amd64.whl",
+        "--from", "https://github.com/xiaok-jk/finebi-mcp-releases/releases/download/v0.2.1/finebi_mcp-0.2.1-cp312-cp312-win_amd64.whl",
         "finebi-mcp"
       ],
       "env": {
@@ -87,7 +87,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
       "command": "uvx",
       "args": [
         "--python", "3.12",
-        "--from", "D:\\Tools\\finebi_mcp-0.2.0-cp312-cp312-win_amd64.whl",
+        "--from", "D:\\Tools\\finebi_mcp-0.2.1-cp312-cp312-win_amd64.whl",
         "finebi-mcp"
       ],
       "env": {
