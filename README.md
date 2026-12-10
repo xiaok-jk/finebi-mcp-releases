@@ -2,14 +2,13 @@
 
 # FineBI MCP
 
-**FineBI 商业智能看板 MCP Server 二进制分发仓库**
+**FineBI 商业智能看板 MCP Server**
 
 [![Release](https://img.shields.io/github/v/release/xiaok-jk/finebi-mcp-releases?style=flat-square&color=blue)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
 [![Python](https://img.shields.io/badge/python-3.12%20(uvx%20managed)-3776AB?style=flat-square)](https://docs.astral.sh/uv/)
 [![Protocol](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-10B981?style=flat-square)](https://modelcontextprotocol.io/)
 
-仅提供预编译原生二进制安装包（`.whl`），供本地 AI 客户端通过 `uvx` 零配置运行。
 
 </div>
 
@@ -19,15 +18,13 @@
 
 | 项目 | 要求 | 说明 |
 | :--- | :--- | :--- |
-| **操作系统** | Windows x64 | 原生二进制模块适配平台 |
-| **包管理器** | [`uv`](https://docs.astral.sh/uv/) | 自动拉取隔离的 Python 3.12 运行时，无需手动安装 Python |
-| **浏览器** | Edge / Chrome | 自动复用本机已安装浏览器，无需额外下载内核 |
+| **操作系统** | Windows x64 | 原生二进制模块适配平台 | |
 
 ---
 
 ## 快速接入
 
-### 方式零：AI 一键配置（推荐）
+### 方式1：AI 一键配置（推荐）
 
 如使用具备本地终端与文件读写能力的 AI 客户端（Cursor、Claude Code、Antigravity 等），直接复制以下提示词发送给 AI（代码块右上角可一键复制）：
 
