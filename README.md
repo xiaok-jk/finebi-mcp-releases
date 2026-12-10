@@ -1,7 +1,5 @@
 <div align="center">
 
-# FineBI MCP
-
 **FineBI 商业智能看板 MCP Server**
 
 [![Release](https://img.shields.io/github/v/release/xiaok-jk/finebi-mcp-releases?style=flat-square&color=blue)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
