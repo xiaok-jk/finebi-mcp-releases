@@ -1,29 +1,25 @@
-﻿# FineBI MCP 客户端接入指南（二进制分发版）
+# FineBI MCP
 
-本仓库仅用于发布 **FineBI MCP** 的编译版 `.whl` 安装包（已编译为原生机器码），供本地 AI 客户端通过 `uvx` 直接调用。
+FineBI 商业智能看板 MCP Server 二进制分发仓库。本仓库仅提供预编译的原生二进制安装包（`.whl`），供本地 AI 客户端通过 `uvx` 直接运行。
 
----
+## 运行环境要求
 
-## 1. 前置准备（仅需一次）
+- **操作系统**：Windows x64
+- **运行时**：[`uv`](https://docs.astral.sh/uv/)（自动管理隔离的 Python 3.12 运行时，无需手动安装 Python）
+- **浏览器**：本机已安装的 Microsoft Edge 或 Google Chrome
 
-> **适用平台**：当前二进制分发包适用于 **Windows x64**（`uvx` 会自动拉取隔离的 Python 3.12 运行时）。
+安装 `uv`（PowerShell）：
 
-用户电脑**无需安装 Python 或手动下载 Playwright 浏览器**（运行时自动复用本机 Edge / Chrome），只需安装 `uv`：
-
-### Windows（PowerShell 执行）
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-安装完成后重启一下 AI 客户端或终端，确保 `uvx` 命令可用。
+## 客户端配置
 
----
+在支持 MCP 的客户端（Cursor、Claude Desktop、Cherry Studio 等）配置文件中注册 `finebi` 服务。
 
-## 2. 在 AI 客户端中配置 MCP
+### 方式一：通过 Release 直链运行（推荐）
 
-在 Cherry Studio、Cursor、Claude Desktop 或其他支持 MCP 的客户端中添加如下配置（将 `v0.2.0` 替换为实际 Release 版本，如 `v0.2.0` 与 `0.2.0`）：
-
-### 方式 A：在线直连 Release（推荐）
 ```json
 {
   "mcpServers": {
@@ -42,9 +38,10 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 }
 ```
 
-### 方式 B：下载 `.whl` 到本地后运行（适合网络受限或内网环境）
-1. 从本仓库 **Releases** 页面下载 `finebi_mcp-xxx-cp312-cp312-win_amd64.whl` 到本地固定目录（如 `D:\Tools\`）。
-2. 将配置中的 `--from` 参数替换为本地绝对路径：
+### 方式二：通过本地安装包运行（受限网络 / 离线环境）
+
+从 [Releases](https://github.com/xiaok-jk/finebi-mcp-releases/releases) 下载对应版本的 `.whl` 文件至本地目录后，将 `--from` 参数替换为文件绝对路径：
+
 ```json
 {
   "mcpServers": {
@@ -63,11 +60,16 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 }
 ```
 
----
+## 凭据配置与数据持久化
 
-## 3. 首次使用与账号持久化
+- **首次初始化**：未配置 FineBI 凭据时，调用工具将自动拉起本地 Web 控制台（`http://127.0.0.1:8000`）引导完成配置。
+- **持久化目录**：凭据配置（`.env`）、资产数据库及查询记忆默认存储于 `~/.finebi-mcp/`，不随 `uvx` 缓存清理或版本升级丢失。
+- **环境变量覆盖**：支持通过 `FINEBI_HOME` 自定义持久化目录，或通过 `FINEBI_BASE_URL`、`FINEBI_USERNAME`、`FINEBI_PASSWORD` 直接注入运行凭据。
 
-1. 配置完成后，直接在客户端对话（例如：“帮我查看 FineBI 有哪些看板”）。
-2. 首次使用未配置 FineBI 账号时，智能体会自动弹出本地配置页面（`http://127.0.0.1:8000`），在页面中填写 FineBI 地址与账号密码并启用即可。
-3. 账号 `.env` 与看板资产库持久化保存在本机用户目录 `~/.finebi-mcp/` 下，升级版本或清理 `uvx` 缓存不会丢失。
+## 版本更新与缓存刷新
 
+更新配置中的版本号与文件名，或执行以下命令强制刷新 `uvx` 缓存并验证可用性：
+
+```powershell
+uvx --refresh --python 3.12 --from https://github.com/xiaok-jk/finebi-mcp-releases/releases/download/v0.2.0/finebi_mcp-0.2.0-cp312-cp312-win_amd64.whl finebi-mcp --help
+```
