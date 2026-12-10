@@ -1,4 +1,4 @@
-<div align="center">
+<div align="right">
 
 **FineBI 商业智能看板 MCP Server**
 
