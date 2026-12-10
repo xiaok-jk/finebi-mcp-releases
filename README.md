@@ -1,6 +1,6 @@
 <div align="left">
 
-**FineBI 商业智能看板 MCP Server**
+*FineBI 商业智能看板 MCP Server*
 
 [![Release](https://img.shields.io/github/v/release/xiaok-jk/finebi-mcp-releases?style=flat-square&color=blue)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square)](https://github.com/xiaok-jk/finebi-mcp-releases/releases)
